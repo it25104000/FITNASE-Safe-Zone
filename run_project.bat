@@ -1,15 +1,18 @@
 @echo off
 echo ========================================
-echo   STARTING GYM MANAGEMENT SYSTEM (FIXED)
+echo   STARTING GYM MANAGEMENT SYSTEM
 echo ========================================
 echo.
-echo Preparing Environment...
-if not exist "src\main\webapp\WEB-INF\classes" mkdir "src\main\webapp\WEB-INF\classes"
+setlocal enabledelayedexpansion
+cd /d "%~dp0"
+if exist "mvnw.cmd" (
+    echo Using Maven wrapper...
+    set "MVN_CMD=%cd%\mvnw.cmd"
+) else (
+    echo Maven wrapper not found, falling back to system mvn...
+    set "MVN_CMD=mvn"
+)
 
-echo Compiling for Compatibility (Java 8 mode)...
-javac --release 8 -cp "src/main/webapp/WEB-INF/lib/*" -d src/main/webapp/WEB-INF/classes src/main/java/main/*.java
-echo.
-echo Starting Server on http://localhost:8080/
-echo Press Ctrl+C to stop the server. (KEEP THIS WINDOW OPEN)
-echo.
-java -jar jetty-runner.jar src/main/webapp
+echo Running Spring Boot application using Maven...
+"%MVN_CMD%" -q spring-boot:run
+endlocal

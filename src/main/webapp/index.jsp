@@ -182,11 +182,11 @@
             if (progress >= 100) {
                 clearInterval(interval);
                 setTimeout(() => {
-                    window.location.href = "register.jsp";
+                    // Edited route: Shifted destination target safely from registration screen to your updated gateway portal
+                    window.location.href = "login.jsp";
                 }, 600);
             }
         }, 300);
     </script>
 </body>
-</html>
 </html>
